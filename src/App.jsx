@@ -3,6 +3,7 @@ import AddTask from "./components/AddTask";
 import Tasks from "./components/Tasks";
 import { v4 } from "uuid"
 import Title from "./components/Title";
+import { Analytics } from "@vercel/analytics/react";
 
 function App() {
   const [tasks, setTasks] = useState(JSON.parse(localStorage.getItem("tasks")) || [] 
@@ -50,6 +51,7 @@ function App() {
           onDeleteTaskClick={onDeleteTaskClick}
         />
       </main>
+      <Analytics />
     </div>
   );
 }
